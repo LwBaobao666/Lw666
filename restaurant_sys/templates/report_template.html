@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>餐厅日报表 - {{ date }}</title>
+    <!-- 引入 Bootstrap 确保样式和网页一样好看 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: white; padding: 40px; }
+        .table-container { border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 30px; }
+        .summary-box { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ date }} 餐厅营业日报表</h1>
+
+        <!-- 汇总区域 -->
+        <div class="summary-box row text-center">
+            <div class="col-6">
+                <h4>总订单数</h4>
+                <div class="display-6">{{ stats.count }} 单</div>
+            </div>
+            <div class="col-6">
+                <h4>总销售额</h4>
+                <div class="display-6 text-danger">¥{{ stats.total_sales }}</div>
+            </div>
+        </div>
+
+        <!-- 表格区域 -->
+        <div class="table-container">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>时间</th>
+                        <th>订单号</th>
+                        <th>类型</th>
+                        <th>菜品详情</th>
+                        <th>客户/桌号信息</th>
+                        <th>金额</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.created_at.strftime('%H:%M:%S') }}</td>
+                        <td>{{ order.order_number }}</td>
+                        <td>
+                            {% if order.order_type == 'dine_in' %}
+                                <span class="badge bg-info text-dark">堂食</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">外卖</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <ul style="margin: 0; padding-left: 20px;">
+                            {% for item in order.items %}
+                                <li>{{ item.dish_name }} x {{ item.quantity }}</li>
+                            {% endfor %}
+                            </ul>
+                        </td>
+                        <td>
+                            {% if order.order_type == 'dine_in' %}
+                                桌号: <strong>{{ order.table_num }}</strong>
+                                {% if order.room_fee > 0 %}<br><small>(含包厢费 {{ order.room_fee }})</small>{% endif %}
+                            {% else %}
+                                电话: {{ order.phone }}<br>
+                                地址: {{ order.address }}
+                            {% endif %}
+                        </td>
+                        <td class="fw-bold text-danger">¥{{ order.total_amount }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center text-muted mt-4">
+            <small>生成时间: {{ generated_at }}</small>
+        </div>
+    </div>
+</body>
+</html>

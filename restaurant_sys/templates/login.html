@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h4>管理员登录</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('admin_auth') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">账号</label>
+                        <input type="text" name="username" class="form-control" placeholder="admin" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码</label>
+                        <input type="password" name="password" class="form-control" placeholder="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">登录</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

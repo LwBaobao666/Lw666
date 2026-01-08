@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">欢迎光临</h1>
+    <p class="lead text-muted">请选择您心仪的菜品</p>
+</div>
+
+<form action="{{ url_for('checkout') }}" method="POST">
+    <!-- 自动按 category 分组显示 -->
+    {% for category, items in dishes|groupby('category') %}
+        <h3 class="mt-4 mb-3 border-bottom pb-2 text-primary">
+            <i class="fas fa-tag me-2"></i>{{ category }}
+        </h3>
+        <div class="row g-4">
+            {% for dish in items %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card h-100 card-dish">
+                    <!-- 图片展示区域 -->
+                    <div style="height: 180px; overflow: hidden; background-color: #eee; display: flex; align-items: center; justify-content: center;">
+                        {% if dish.image %}
+                            <img src="{{ url_for('static', filename='uploads/' + dish.image) }}" class="card-img-top" style="height: 100%; width: 100%; object-fit: cover;" alt="{{ dish.name }}">
+                        {% else %}
+                            <span class="text-muted"><i class="fas fa-image fa-2x"></i><br>暂无图片</span>
+                        {% endif %}
+                    </div>
+
+                    {% if dish.discount < 1.0 %}
+                    <span class="badge bg-warning text-dark discount-badge">{{ (dish.discount * 10)|round }}折</span>
+                    {% endif %}
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ dish.name }}</h5>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <span class="price-tag">¥{{ dish.get_real_price() }}</span>
+                                    {% if dish.discount < 1.0 %}
+                                    <span class="origin-price ms-1">¥{{ dish.price }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-minus"></i></span>
+                                <input type="number" name="qty_{{ dish.id }}" class="form-control text-center" value="0" min="0">
+                                <span class="input-group-text"><i class="fas fa-plus"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <div class="fixed-bottom bg-white border-top p-3 shadow-lg">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="h5 mb-0">选好了吗？</span>
+            <button type="submit" class="btn btn-success btn-lg px-5">
+                去结算 <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+        </div>
+    </div>
+</form>
+<div style="height: 80px;"></div>
+{% endblock %}

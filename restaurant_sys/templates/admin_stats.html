@@ -1,0 +1,59 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+<h2>销售统计</h2>
+
+<div class="card p-3 mb-4">
+    <form class="d-flex" method="GET">
+        <input type="date" class="form-control me-2" name="date" value="{{ date }}" style="width: 200px;">
+        <button type="submit" class="btn btn-primary">查看日报</button>
+    </form>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">今日总销售额</h5>
+                <p class="card-text display-6">¥{{ stats.total_sales }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">总订单数</h5>
+                <p class="card-text display-6">{{ stats.count }} 单</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light mb-3">
+            <div class="card-body">
+                <h5 class="card-title">订单构成</h5>
+                <p class="card-text">
+                    堂食: <strong>{{ stats.dine_in_count }}</strong> <br>
+                    外卖: <strong>{{ stats.takeout_count }}</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">热销菜品排行</div>
+    <div class="card-body">
+        {% if stats.sorted_dishes %}
+            <ul class="list-group list-group-flush">
+                {% for name, count in stats.sorted_dishes %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ name }}
+                    <span class="badge bg-primary rounded-pill">{{ count }} 份</span>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">今日暂无销售记录</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

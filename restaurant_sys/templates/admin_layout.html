@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>餐厅管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="d-flex">
+        <div class="sidebar d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 250px;">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <span class="fs-4">管理后台</span>
+            </a>
+            <hr>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="{{ url_for('admin_dashboard') }}" class="nav-link text-white {{ 'active' if request.endpoint == 'admin_dashboard' }}">
+                        <i class="fas fa-list-alt me-2"></i> 订单管理
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin_menu') }}" class="nav-link text-white {{ 'active' if request.endpoint == 'admin_menu' }}">
+                        <i class="fas fa-hamburger me-2"></i> 菜品管理
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin_stats') }}" class="nav-link text-white {{ 'active' if request.endpoint == 'admin_stats' }}">
+                        <i class="fas fa-chart-line me-2"></i> 销售统计
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin_settings') }}" class="nav-link text-white {{ 'active' if request.endpoint == 'admin_settings' }}">
+                        <i class="fas fa-cog me-2"></i> 系统设置
+                    </a>
+                </li>
+            </ul>
+            <hr>
+            <div class="dropdown">
+                <a href="{{ url_for('admin_logout') }}" class="d-flex align-items-center text-white text-decoration-none">
+                    <strong>退出登录</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="flex-grow-1 p-4 bg-light" style="max-height: 100vh; overflow-y: auto;">
+             {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

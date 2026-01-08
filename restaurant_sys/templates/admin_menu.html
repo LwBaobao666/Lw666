@@ -1,0 +1,87 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+<h2>菜品管理</h2>
+
+<div class="card p-3 mb-4">
+    <h5>添加新菜品</h5>
+    <!-- 关键点：添加 enctype 才能上传文件 -->
+    <form class="row g-3" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="add">
+        <div class="col-md-3">
+            <label class="form-label small">菜名</label>
+            <input type="text" class="form-control" name="name" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">价格</label>
+            <input type="number" step="0.1" class="form-control" name="price" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">折扣(1.0不折)</label>
+            <input type="number" step="0.1" max="1.0" class="form-control" name="discount" value="1.0" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">分类</label>
+            <select class="form-select" name="category">
+                <option value="热菜">热菜</option>
+                <option value="凉菜">凉菜</option>
+                <option value="主食">主食</option>
+                <option value="饮料">饮料</option>
+                <option value="汤品">汤品</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">图片</label>
+            <!-- input type="file" 让你可以直接从电脑选图 -->
+            <input type="file" class="form-control" name="image" accept="image/*">
+        </div>
+        <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-success w-100">添加菜品</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    {% for dish in dishes %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="row g-0">
+                <div class="col-4">
+                    {% if dish.image %}
+                        <!-- 显示上传的图片 -->
+                        <img src="{{ url_for('static', filename='uploads/' + dish.image) }}" class="img-fluid rounded-start" style="height: 100%; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center h-100">无图</div>
+                    {% endif %}
+                </div>
+                <div class="col-8">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fs-6">{{ dish.name }} <span class="badge bg-light text-dark">{{ dish.category }}</span></h5>
+                        <form method="POST" enctype="multipart/form-data" class="row g-1">
+                            <input type="hidden" name="action" value="edit">
+                            <input type="hidden" name="dish_id" value="{{ dish.id }}">
+                            
+                            <div class="col-6">
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="price" value="{{ dish.price }}">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" step="0.1" max="1.0" class="form-control form-control-sm" name="discount" value="{{ dish.discount }}">
+                            </div>
+                            
+                            <div class="col-12">
+                                <label class="small text-muted">更换图片:</label>
+                                <input type="file" class="form-control form-control-sm" name="image" accept="image/*">
+                            </div>
+
+                            <div class="col-12 mt-2 d-flex justify-content-between">
+                                <button type="submit" class="btn btn-primary btn-sm px-1">保存</button>
+                                <button type="submit" name="action" value="delete" class="btn btn-danger btn-sm px-1" onclick="return confirm('确定下架？')">删除</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

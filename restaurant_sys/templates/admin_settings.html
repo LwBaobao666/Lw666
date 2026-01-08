@@ -1,0 +1,14 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+<h2>系统设置</h2>
+<div class="card p-4 mt-4" style="max-width: 500px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">堂食包厢费 (元)</label>
+            <input type="number" step="0.1" name="room_fee" class="form-control" value="{{ room_fee }}" required>
+            <div class="form-text">此费用将固定应用到所有新的堂食订单中。</div>
+        </div>
+        <button type="submit" class="btn btn-primary">保存设置</button>
+    </form>
+</div>
+{% endblock %}

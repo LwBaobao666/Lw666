@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">查询我的订单</h2>
+        <form method="POST" class="d-flex mb-5">
+            <input class="form-control me-2" type="search" name="keyword" placeholder="输入 订单编号 或 手机号" value="{{ keyword }}" required>
+            <button class="btn btn-primary" type="submit">查询</button>
+        </form>
+
+        {% if orders %}
+            <h4 class="mb-3">查询结果</h4>
+            <div class="list-group">
+                {% for order in orders %}
+                <a href="{{ url_for('order_detail', order_id=order.order_number) }}" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">订单号: {{ order.order_number }}</h5>
+                        <small>
+                            {% if order.status == 'completed' %}
+                                <span class="badge bg-success">已完成</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">进行中</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <p class="mb-1">
+                        {% for item in order.items %}{{ item.dish_name }} x{{ item.quantity }} {% endfor %}
+                    </p>
+                    <small class="text-muted">时间: {{ order.created_at.strftime('%Y-%m-%d %H:%M') }} | 金额: ¥{{ order.total_amount }}</small>
+                </a>
+                {% endfor %}
+            </div>
+        {% elif request.method == 'POST' %}
+            <div class="alert alert-info text-center">未找到相关订单，请检查输入是否正确。</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

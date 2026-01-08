@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<RestaurantDailyReport date="2026-01-08" generated_at="2026-01-08 13:44:16">
+    <Summary>
+        <TotalOrders>2</TotalOrders>
+        <TotalSales>78.0</TotalSales>
+    </Summary>
+    <Orders>
+        <Order id="A237FBC1" type="dine_in">
+            <Time>13:25:39</Time>
+            <TotalAmount>25.0</TotalAmount>
+            <Details>
+                <TableNumber>1</TableNumber>
+                <RoomFee>5.0</RoomFee>
+            </Details>
+            <Items>
+                <Item>
+                    <Name>清炒时蔬</Name>
+                    <Price>18.0</Price>
+                    <Quantity>1</Quantity>
+                    <Subtotal>18.0</Subtotal>
+                </Item>
+                <Item>
+                    <Name>米饭</Name>
+                    <Price>2.0</Price>
+                    <Quantity>1</Quantity>
+                    <Subtotal>2.0</Subtotal>
+                </Item>
+            </Items>
+        </Order>
+        <Order id="23138A51" type="takeout">
+            <Time>13:27:13</Time>
+            <TotalAmount>53.0</TotalAmount>
+            <Details>
+                <Phone>14795574398</Phone>
+                <Address>lu</Address>
+                <DeliveryTime>13:00</DeliveryTime>
+                <ServiceFee>5.0</ServiceFee>
+            </Details>
+            <Items>
+                <Item>
+                    <Name>至尊红烧肉</Name>
+                    <Price>48.0</Price>
+                    <Quantity>1</Quantity>
+                    <Subtotal>48.0</Subtotal>
+                </Item>
+            </Items>
+        </Order>
+    </Orders>
+</RestaurantDailyReport>

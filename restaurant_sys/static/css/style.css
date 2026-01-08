@@ -1,0 +1,48 @@
+body { 
+    background-color: #f8f9fa; 
+}
+
+.card-dish { 
+    transition: transform 0.2s; 
+    border: none; 
+    /* 这里修正了属性名，由 shadow 改为 box-shadow */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
+
+.card-dish:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); 
+}
+
+.price-tag { 
+    font-size: 1.2rem; 
+    color: #dc3545; 
+    font-weight: bold; 
+}
+
+.origin-price { 
+    text-decoration: line-through; 
+    color: #999; 
+    font-size: 0.9rem; 
+}
+
+.discount-badge { 
+    position: absolute; 
+    top: 10px; 
+    right: 10px; 
+}
+
+.sidebar { 
+    min-height: 100vh; 
+    background-color: #343a40; 
+    color: white; 
+}
+
+.sidebar a { 
+    color: #adb5bd; 
+}
+
+.sidebar a:hover, .sidebar a.active { 
+    color: white; 
+    background-color: #495057; 
+}
